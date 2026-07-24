@@ -165,7 +165,19 @@ live and ready to audit pages.
 
 ## Notes & limitations
 
-- Page Pulse fetches pages server-side, so it cannot audit pages that
+- ## Design Decisions
+
+### 1. Flask as Backend Framework
+
+Flask was chosen because it is lightweight, easy to configure, and suitable for building a small REST API-based web application like Page Pulse.
+
+### 2. BeautifulSoup for HTML Parsing
+
+BeautifulSoup was used for extracting webpage information such as title, meta description, headings, images, and visible text because it provides simple and reliable HTML parsing.
+
+### 3. Timeout and Exception Handling
+
+Timeouts and error handling were implemented to prevent application crashes when URLs are invalid, unreachable, slow, or return non-HTML content. This improves reliability and user experience.Page Pulse fetches pages server-side, so it cannot audit pages that
   require authentication or execute significant client-side JavaScript
   to render their content (it audits the initial HTML response, not a
   rendered DOM).

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Page Pulse — Instant Website Audit</title>
+  <meta name="description" content="Page Pulse audits any URL for status, speed, SEO, and accessibility signals in seconds." />
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+
+  <div class="page">
+
+    <header class="hero">
+      <div class="hero__badge">⚡ Page Pulse</div>
+      <h1>Check the pulse of any webpage</h1>
+      <p class="hero__subtitle">
+        Enter a URL to get an instant snapshot of its status, speed, and
+        on-page SEO &amp; accessibility signals.
+      </p>
+    </header>
+
+    <main>
+      <section class="audit-box" aria-label="Audit form">
+        <div class="audit-form">
+          <label for="url-input" class="visually-hidden">Website URL</label>
+          <input
+            type="text"
+            id="url-input"
+            placeholder="e.g. example.com or https://example.com"
+            autocomplete="off"
+            spellcheck="false"
+          />
+          <button id="audit-btn" type="button">
+            <span class="btn-label">Audit</span>
+          </button>
+        </div>
+        <p id="error-message" class="error-message" role="alert" hidden></p>
+      </section>
+
+      <section id="loading" class="loading" hidden aria-live="polite">
+        <div class="spinner"></div>
+        <p>Fetching and analyzing the page…</p>
+      </section>
+
+      <section id="results" class="results" hidden aria-live="polite">
+        <!-- Result cards are injected here by script.js -->
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>Page Pulse — a lightweight, single-page website auditing tool.</p>
+    </footer>
+
+  </div>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
